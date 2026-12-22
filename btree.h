@@ -59,4 +59,6 @@ int insertIntoNonFullLeaf(fstream& file, const int path[], int pathLen, int key,
 
 int tryRedistribute(fstream& file,const int path[],int pathLen,int key,int byteOffset);
 
+int splitLeafNode(fstream& file, const int path[], int pathLen, int key, int byteOffset);
+
 #endif
