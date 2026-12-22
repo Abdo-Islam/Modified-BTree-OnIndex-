@@ -57,4 +57,6 @@ bool propagateMaxKey(fstream& file, const int path[], int pathLen);
 int insertFirstRecord(fstream& file, int key, int byteOffset);
 int insertIntoNonFullLeaf(fstream& file, const int path[], int pathLen, int key, int byteOffset);
 
+int tryRedistribute(fstream& file,const int path[],int pathLen,int key,int byteOffset);
+
 #endif
