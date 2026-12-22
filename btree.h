@@ -16,6 +16,7 @@ const int EMPTY_NODE = -1;
 const int LEAF_NODE = 0;
 const int NON_LEAF_NODE = 1;
 
+const int MAX_TREE_HEIGHT = 64;
 
 struct Node {
     int fields[NODE_INTS];
@@ -45,5 +46,15 @@ bool writeNode(fstream& file, int nodeIndex, const Node& node);
 int countFreeNodes(fstream& file);
 int allocateFreeNode(fstream& file);
 
+int getEntryCount(const Node& node);
+int getMaxKey(const Node& node);
+int findKeyIndex(const Node& node, int key);
+int findChildSlot(const Node& parent, int childNodeIdx);
+bool insertEntrySorted(Node& node, int key, int ref);
+
+int findLeafPath(fstream& file, int key, int path[], int maxDepth = MAX_TREE_HEIGHT);
+bool propagateMaxKey(fstream& file, const int path[], int pathLen);
+int insertFirstRecord(fstream& file, int key, int byteOffset);
+int insertIntoNonFullLeaf(fstream& file, const int path[], int pathLen, int key, int byteOffset);
 
 #endif
